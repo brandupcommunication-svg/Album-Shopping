@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Album Textile">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1769107805465-bfd41863f1a0?w=1200&amp;h=630&amp;q=80&amp;fm=jpg&amp;fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La boutique Album Textile à Kourou">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBF9F6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <title>Boutique en ligne — Album Textile, mode à Kourou</title>
+  <meta name="description" content="Tous les articles d'Album Textile, boutique de mode à Kourou : cérémonie, robes, basiques, chaussures, bijoux, parfumerie et jouets. Retrait en 2 h ou livraison en Guyane.">
+  <meta property="og:title" content="Boutique en ligne — Album Textile Kourou">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+  <main class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span id="crumb-cur">Boutique</span></nav>
+    <div class="shop-head">
+      <div><h1 class="h1" id="shop-title">Toute la boutique</h1><p id="shop-sub"></p></div>
+    </div>
+    <div class="cat-chips" id="cat-chips"></div>
+    <div class="toolbar">
+      <button class="chip" data-open="filters-drawer"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtrer <span id="filter-count"></span></button>
+      <span class="count-lbl" id="count"></span>
+      <label class="select"><span class="sr-only">Trier</span><select id="sort"><option value="rel">Pertinence</option><option value="new">Nouveautés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select><svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <aside class="drawer" id="filters-drawer" aria-label="Filtres">
+    <div class="drawer-head"><h2>Filtrer</h2><button class="icon-btn" data-close aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-body" id="filters"></div>
+    <div class="drawer-foot" style="display:flex;gap:8px"><button class="btn btn-line" id="reset-filters">Effacer</button><button class="btn btn-dark" style="flex:1" data-close id="apply-filters">Voir les articles</button></div>
+  </aside>
+  <div id="site-footer"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

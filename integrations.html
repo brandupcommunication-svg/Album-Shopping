@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feuille de route technique — Album Textile</title>
+  <meta name="description" content="Tout ce qu'il faut intégrer au site Album Textile pour qu'il tourne presque seul : stock en temps réel, paiement, livraison, notifications, réassort, juridique et budget.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Album Textile">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1769107805465-bfd41863f1a0?w=1200&amp;h=630&amp;q=80&amp;fm=jpg&amp;fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La boutique Album Textile à Kourou">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBF9F6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .doc-top { position: sticky; top: 0; z-index: 30; background: rgba(251,249,246,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .doc-top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .doc-top .logo { align-items: flex-start; }
+    .doc-hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+    .doc-hero .h1 { font-size: clamp(40px, 5.4vw, 68px); margin: 16px 0 18px; max-width: 900px; }
+    .doc-hero .lead { max-width: 760px; }
+    .keyline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
+    .key { background: var(--surface); border-radius: 10px; padding: 18px; }
+    .key b { display: block; font: 600 28px/1.05 var(--display); margin-bottom: 6px; }
+    .key span { font-size: 13px; color: var(--ink-2); }
+    .doc { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; padding: 48px 0 40px; }
+    .toc { position: sticky; top: 92px; align-self: start; font-size: 13.5px; }
+    .toc p { margin: 0 0 10px; }
+    .toc a { display: block; padding: 7px 0 7px 12px; border-left: 2px solid var(--line); color: var(--muted); transition: .2s; }
+    .toc a:hover { color: var(--ink); }
+    .toc a.on { color: var(--ink); border-left-color: var(--ink); font-weight: 600; }
+    .progress-box { margin-top: 22px; background: var(--surface); border-radius: 10px; padding: 14px; }
+    .progress-box .ship-bar { margin-top: 10px; }
+    .doc section { padding: 0 0 56px; scroll-margin-top: 90px; }
+    .doc h2 { font: 500 clamp(30px, 3.4vw, 40px)/1.08 var(--display); margin: 8px 0 14px; }
+    .doc h3 { font: 600 15px/1.3 var(--sans); margin: 26px 0 10px; }
+    .doc p { color: var(--ink-2); margin: 0 0 14px; max-width: 760px; }
+    .num { font: 600 12px/1 var(--sans); letter-spacing: .18em; color: var(--brass-ink); text-transform: uppercase; }
+    .reco { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+    .reco > div { border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .reco > div.best { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .reco h4 { margin: 0 0 4px; font: 600 22px/1.1 var(--display); }
+    .reco ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+    .reco li { margin: 4px 0; }
+    .checklist { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
+    .checklist li { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .checklist input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ok); cursor: pointer; }
+    .checklist div > b { display: block; font-size: 14.5px; font-weight: 600; }
+    .checklist div > span { font-size: 13.5px; color: var(--ink-2); display: block; margin-top: 2px; }
+    .checklist div > em { font-style: normal; font-size: 12.5px; color: var(--muted); display: block; margin-top: 4px; }
+    .checklist li.done b { text-decoration: line-through; color: var(--muted); }
+    .tag { font: 700 10.5px/1 var(--sans); letter-spacing: .04em; padding: 6px 9px; border-radius: 99px; white-space: nowrap; }
+    .t-must { background: #1d1c19; color: #fff; }
+    .t-reco { background: #F1E7D6; color: var(--brass-ink); }
+    .t-later { background: var(--surface-2); color: var(--ink-2); }
+    .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+    table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    table.t th { text-align: left; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; background: var(--surface); padding: 12px 14px; }
+    table.t td { padding: 12px 14px; border-top: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+    table.t td:first-child { color: var(--ink); font-weight: 600; }
+    .callout { background: var(--surface); border-radius: 12px; padding: 20px 22px; margin: 18px 0; display: grid; grid-template-columns: 28px 1fr; gap: 14px; font-size: 14px; color: var(--ink-2); }
+    .callout .ico { color: var(--brass-ink); width: 24px; height: 24px; }
+    .callout b { color: var(--ink); }
+    .callout.warn { background: #FBF1E6; }
+    .flows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+    .flow { border: 1px solid var(--line); border-radius: 12px; padding: 18px; font-size: 13.5px; }
+    .flow .when { font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--brass-ink); }
+    .flow ol { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); }
+    .flow li { margin: 4px 0; }
+    .mocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 6px; }
+    .mock { border-radius: 16px; padding: 16px; font-size: 13px; line-height: 1.45; }
+    .mock .from { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .mock.sms { background: #E9F3EC; }
+    .mock.sms .bubble { background: #fff; border-radius: 14px 14px 14px 4px; padding: 10px 12px; }
+    .mock.push { background: #1d1c19; color: #f1ece3; }
+    .mock.push .bubble { background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; }
+    .mock.mail { background: #fff; border: 1px solid var(--line); }
+    .mock.mail .bubble { border-top: 1px solid var(--line); padding-top: 10px; }
+    .mock b { display: block; }
+    .formula { font: 500 16px/1.5 var(--sans); background: var(--ink); color: #F1E9DB; border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+    .formula small { display: block; color: #B9AE9E; font-size: 13px; margin-top: 6px; }
+    .budget td:last-child, .budget th:last-child { text-align: right; white-space: nowrap; }
+    .budget tr.total td { font-weight: 700; color: var(--ink); background: var(--surface); }
+    .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .phase { border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .phase .when { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .phase h4 { font: 600 20px/1.15 var(--display); margin: 6px 0 8px; }
+    .phase ul { margin: 0; padding-left: 16px; font-size: 13px; color: var(--ink-2); }
+    .phase li { margin: 3px 0; }
+    @media (max-width: 1000px) {
+      .doc { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .toc { position: relative; top: 0; display: none; }
+      .keyline, .phases { grid-template-columns: 1fr 1fr; }
+      .mocks { grid-template-columns: 1fr; }
+      .reco, .flows { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .keyline, .phases { grid-template-columns: 1fr; } .checklist li { grid-template-columns: 26px 1fr; } .checklist .tag { grid-column: 2; justify-self: start; } }
+    @media print { .doc-top, .toc { display: none; } .doc { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="doc-top"><div class="wrap">
+    <a href="index.html" class="logo"><span class="logo-word" style="font-size:24px">ALBUM</span><span class="logo-sub">FEUILLE DE ROUTE TECHNIQUE</span></a>
+    <a class="btn btn-line" href="index.html" style="height:42px;padding:0 18px">Voir la maquette</a>
+  </div></header>
+
+  <div class="wrap">
+    <div class="doc-hero">
+      <p class="eyebrow">Album Textile · mise en ligne de la boutique</p>
+      <h1 class="h1">Ce qu'il faut brancher pour que le site tourne presque tout seul</h1>
+      <p class="lead">La maquette montre l'expérience client : catalogue, 360°, coloris, stock par taille, panier, retrait, livraison, paiement et confirmation. Cette page liste tout ce qu'il faut intégrer derrière pour que, au quotidien, vous n'ayez plus qu'à préparer les commandes et suivre les alertes. Cochez au fur et à mesure : votre progression reste enregistrée dans ce navigateur.</p>
+      <div class="keyline">
+        <div class="key"><b>1 seul stock</b><span>Boutique et site partagent les mêmes quantités, mises à jour à chaque vente.</span></div>
+        <div class="key"><b>0 ressaisie</b><span>Commande, stock, facture, étiquette et SMS se déclenchent automatiquement.</span></div>
+        <div class="key"><b>~25 alertes</b><span>Envoyées au client et à l'équipe aux bons moments, sans y penser.</span></div>
+        <div class="key"><b>4 phases</b><span>Du compte marchand au lancement, puis l'enrichissement.</span></div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <nav class="toc" aria-label="Sommaire">
+        <p class="eyebrow">Sommaire</p>
+        <a href="#socle">1. Le socle</a>
+        <a href="#stock">2. Catalogue & stock</a>
+        <a href="#reassort">3. Réassort intelligent</a>
+        <a href="#paiement">4. Paiement</a>
+        <a href="#livraison">5. Livraison & retrait</a>
+        <a href="#notifs">6. Notifications</a>
+        <a href="#automatisations">7. Automatisations</a>
+        <a href="#experience">8. Expérience client & 360°</a>
+        <a href="#marketing">9. Visibilité & marketing</a>
+        <a href="#legal">10. Juridique & fiscal</a>
+        <a href="#pilotage">11. Pilotage & compta</a>
+        <a href="#budget">12. Budget mensuel</a>
+        <a href="#besoins">13. Ce qu'il nous faut</a>
+        <a href="#planning">14. Planning</a>
+        <div class="progress-box"><span class="fine" id="prog-lbl">0 point validé</span><div class="ship-bar"><i id="prog-bar"></i></div></div>
+      </nav>
+
+      <div>
+        <!-- 1 -->
+        <section id="socle">
+          <span class="num">Étape 1</span>
+          <h2>Le socle : une plateforme qui relie la caisse et le site</h2>
+          <p>Tout le reste en dépend. Pour qu'un costume vendu en boutique disparaisse aussitôt du site (et inversement), la caisse du magasin et la boutique en ligne doivent être <b>le même logiciel</b>. C'est le point qui transforme un site « vitrine » en site qui tourne seul.</p>
+          <div class="reco">
+            <div class="best"><span class="tag t-must">Recommandé</span><h4 style="margin-top:12px">Shopify + Shopify POS</h4><span class="fine">Abonnement mensuel, hébergement et sécurité inclus</span>
+              <ul><li>Caisse sur iPad ou smartphone, stock commun avec le site en temps réel</li><li>Paiements, notifications, livraison locale et retrait boutique intégrés</li><li>Accepte nativement les modèles 3D (.glb) et la réalité augmentée dans les fiches</li><li>Aucune maintenance technique, mises à jour automatiques</li><li>Application mobile pour suivre ventes et commandes partout</li></ul></div>
+            <div><span class="tag t-later">Alternative</span><h4 style="margin-top:12px">WooCommerce (WordPress)</h4><span class="fine">Logiciel libre, hébergement à votre charge</span>
+              <ul><li>Abonnement plus faible, mais hébergement, sauvegardes et sécurité à gérer</li><li>Caisse connectée via une extension tierce (synchro moins directe)</li><li>Plus d'extensions à maintenir : plus de risques de panne</li><li>Pertinent si un prestataire assure la maintenance chaque mois</li></ul></div>
+          </div>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Ouvrir le compte marchand (Shopify ou équivalent)</b><span>Au nom de la société, avec SIRET et compte bancaire professionnel.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Connecter la caisse de la boutique (POS)</b><span>iPad/smartphone + lecteur de codes-barres + TPE compatible. La version de base de Shopify POS est incluse ; la version Pro ajoute rôles employés et inventaire avancé.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Nom de domaine et e-mails professionnels</b><span>Ex. album-textile.fr (disponibilité à vérifier) + contact@… pour que les notifications partent d'une adresse de confiance.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Transposer cette maquette en thème sur-mesure</b><span>Design, fiches avec coloris, sélecteur de tailles, visualiseur 360°, page commande. Les données fictives sont remplacées par le vrai catalogue.</span></div><span class="tag t-must">Lancement</span></li>
+          </ul>
+        </section>
+
+        <!-- 2 -->
+        <section id="stock">
+          <span class="num">Étape 2</span>
+          <h2>Catalogue & stock en temps réel</h2>
+          <p>Chaque article existe en <b>variantes</b> (couleur × taille). Le stock se gère à la variante : c'est ce qui permet d'afficher « Plus que 2 en taille 46 » ou de barrer une taille épuisée, comme dans la maquette.</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Fichier produits complet</b><span>Nom, description, prix, catégorie, matière, entretien, coloris, tailles, photos par coloris.</span><em>Import en masse par tableur : pas besoin de tout saisir à la main.</em></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Une référence (SKU) et un code-barres EAN par variante</b><span>Pour scanner en caisse, à la réception fournisseur et lors des inventaires. Étiquettes imprimables depuis le back-office si les articles n'en ont pas.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Stock initial compté et importé</b><span>Un inventaire complet le jour J, puis plus jamais de ressaisie : ventes en ligne et en caisse décrémentent le même compteur.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Réservation du stock pendant le paiement</b><span>Évite de vendre deux fois la dernière robe en 38 (en ligne et en boutique au même moment).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Comportement à zéro : « épuisé » + bouton « Me prévenir »</b><span>La taille reste visible mais barrée ; le client laisse son e-mail ou son mobile et reçoit une alerte au retour (simulé dans la maquette).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Réceptions fournisseurs par scan</b><span>Bons de commande fournisseurs dans le logiciel : à l'arrivée du carton, on scanne, le stock monte et les clients en attente sont prévenus.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Inventaire tournant mensuel</b><span>Un rayon par semaine scanné avec le téléphone : les écarts (casse, vol, erreurs) sont corrigés avant de fausser les alertes.</span></div><span class="tag t-reco">Recommandé</span></li>
+          </ul>
+        </section>
+
+        <!-- 3 -->
+        <section id="reassort">
+          <span class="num">Étape 3</span>
+          <h2>Réassort intelligent : être prévenu avant la rupture</h2>
+          <p>Une alerte « stock bas » à seuil fixe ne suffit pas en Guyane : entre la commande et l'arrivée en rayon, il peut s'écouler une semaine par avion et plusieurs semaines par bateau. Le bon moment pour recommander dépend donc de la vitesse de vente <b>et</b> du délai de votre fournisseur.</p>
+          <div class="formula">Point de commande = ventes moyennes par jour × délai d'approvisionnement (jours) + stock de sécurité
+            <small>Exemple : Costume Royale bleu nuit 50 — 0,2 vente/jour × 35 jours (fret maritime) + 2 = <b>9 pièces</b>. Dès que le stock passe sous 9, vous recevez l'alerte avec la quantité conseillée.</small></div>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Seuil d'alerte par variante + délai par fournisseur</b><span>Renseigné une fois dans la fiche fournisseur (avion / bateau / grossiste local).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Alerte immédiate : rupture d'un best-seller</b><span>SMS ou WhatsApp à la gérante, avec la variante concernée et le dernier prix d'achat.</span><em>Outil : Shopify Flow (inclus dans les forfaits payants) ou équivalent.</em></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Recommandations de réassort calculées</b><span>Liste hebdomadaire : quoi recommander, combien, chez quel fournisseur, avec bon de commande pré-rempli.</span><em>Outils de prévision du type Prediko ou Inventory Planner (abonnement).</em></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Calendrier des temps forts guyanais</b><span>Anticiper les commandes avant le Carnaval (janvier → mars), la fête des mères (fin mai), la rentrée (septembre), la saison des mariages et les fêtes de fin d'année.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Rapport « stock dormant »</b><span>Articles sans vente depuis 90 jours : idées de promotion, de vente privée ou de mise en avant en vitrine.</span></div><span class="tag t-later">Plus tard</span></li>
+          </ul>
+        </section>
+
+        <!-- 4 -->
+        <section id="paiement">
+          <span class="num">Étape 4</span>
+          <h2>Paiement</h2>
+          <p>Le site ne doit jamais voir ni stocker un numéro de carte : c'est le prestataire de paiement (PSP) qui affiche son formulaire sécurisé à l'emplacement prévu dans la maquette, valide le 3-D Secure et vous verse l'argent.</p>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Prestataire de paiement (PSP)</b><span>Shopify Payments si l'éligibilité d'une société guyanaise est confirmée à l'ouverture ; sinon Stripe, PayPlug, ou la solution e-commerce de votre banque (ex. Systempay, Monetico, Up2pay e-Transactions selon l'établissement).</span><em>Comparez les commissions : elles pèsent plus que l'abonnement.</em></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Apple Pay, Google Pay et PayPal</b><span>Paiement en deux secondes sur mobile : le premier levier contre les paniers abandonnés.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Paiement en 3× / 4× sans frais</b><span>Décisif pour les tenues de cérémonie. Solutions type Alma, Oney ou PayPal 4X : vérifier l'éligibilité des clients domiciliés en Guyane.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Paiement au retrait en boutique</b><span>Rassure les clients qui n'achètent pas encore en ligne : l'article est réservé 48 h.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Cartes cadeaux et avoirs</b><span>Utilisables en ligne et en caisse ; idéales pour les listes de mariage et les cadeaux d'enfants.</span></div><span class="tag t-later">Plus tard</span></li>
+          </ul>
+          <div class="callout warn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.01"/></svg><div><b>Fiscalité à valider avec votre expert-comptable avant d'ouvrir le paiement.</b> La TVA n'est pas applicable en Guyane (art. 294 du CGI) : les prix s'affichent nets et le taux de taxe du site doit être à 0 % pour les livraisons en Guyane. Les envois vers les Antilles ou l'Hexagone relèvent d'autres règles (TVA, octroi de mer, formalités). Recommandation : <b>ouvrir la livraison à la Guyane seulement au lancement</b>, puis élargir une fois le traitement fiscal validé.</div></div>
+        </section>
+
+        <!-- 5 -->
+        <section id="livraison">
+          <span class="num">Étape 5</span>
+          <h2>Livraison, retrait & retours</h2>
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Mode</th><th>Zone</th><th>Comment ça s'automatise</th><th>Proposé dans la maquette</th></tr></thead>
+            <tbody>
+              <tr><td>Retrait en boutique</td><td>Kourou</td><td>La commande apparaît en caisse « à préparer » ; un clic sur « Prête » envoie le SMS au client.</td><td>Gratuit, prêt sous 2 h</td></tr>
+              <tr><td>Livraison locale</td><td>Kourou (codes postaux)</td><td>Zones de livraison locale par code postal, tournée optimisée sur le téléphone du livreur, SMS « en route ».</td><td>4,90 €, offerte dès 120 €</td></tr>
+              <tr><td>Coursier partenaire</td><td>Cayenne, Matoury, Rémire, Macouria, Sinnamary, Saint-Laurent</td><td>Tarif négocié avec un transporteur local ; bon d'enlèvement et suivi transmis automatiquement.</td><td>9,90 €, offerte dès 120 €</td></tr>
+              <tr><td>Colissimo</td><td>Autres communes (puis Antilles / Hexagone)</td><td>Module officiel : étiquette générée depuis la commande, numéro de suivi envoyé au client.</td><td>12,90 €</td></tr>
+              <tr><td>Communes de l'intérieur</td><td>Maripasoula, Saül, Camopi…</td><td>Sur devis au départ (fret aérien) : formulaire de demande dédié.</td><td>—</td></tr>
+            </tbody>
+          </table></div>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Grille de tarifs et seuil de livraison offerte</b><span>Définis par zone et par poids, affichés dès la fiche produit (« Livraison à Kourou : aujourd'hui »).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Choix et contrat du transporteur local</b><span>À sélectionner et négocier : délais garantis, assurance, preuve de livraison.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Emballages et bon de préparation imprimé automatiquement</b><span>Chaque commande sort une fiche avec articles, emplacement, mode de livraison.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Portail de retours et d'échanges</b><span>Le client déclare son retour en ligne, choisit échange en boutique ou remboursement ; le stock est réintégré au scan.</span></div><span class="tag t-reco">Recommandé</span></li>
+          </ul>
+        </section>
+
+        <!-- 6 -->
+        <section id="notifs">
+          <span class="num">Étape 6</span>
+          <h2>Notifications automatiques</h2>
+          <p>Le SMS et WhatsApp sont lus bien plus que l'e-mail en Guyane : réservez-leur les messages utiles (commande prête, livreur en route), et l'e-mail pour le détail (facture, récapitulatif).</p>
+          <div class="mocks">
+            <div class="mock sms"><div class="from"><span>SMS · client</span><span>14:02</span></div><div class="bubble"><b>Album Textile</b>Bonne nouvelle ! Votre commande AS-2026-4821 est prête. Retrait en boutique à Kourou sous 7 jours, sur présentation de ce SMS.</div></div>
+            <div class="mock push"><div class="from"><span>Notification · équipe</span><span>11:47</span></div><div class="bubble"><b>Nouvelle commande · 289,00 €</b>Costume Royale Sable 46 · Retrait en boutique · Payée par carte. Toucher pour préparer.</div></div>
+            <div class="mock mail"><div class="from"><span>E-mail · gérante</span><span>lundi 8:00</span></div><div class="bubble"><b>Réassort conseillé cette semaine (3)</b>Costume Royale bleu nuit 50 : 0 en stock, 6 ventes / 30 j → commander 8 · Robe Mahury émeraude 42 : 0 → commander 4 · Créoles épaisses : 3 restants → commander 12</div></div>
+          </div>
+          <h3>Côté client</h3>
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Moment</th><th>Canal</th><th>Contenu</th></tr></thead>
+            <tbody>
+              <tr><td>Commande payée</td><td>E-mail + SMS</td><td>Récapitulatif, numéro de commande, mode de livraison</td></tr>
+              <tr><td>Paiement refusé</td><td>E-mail</td><td>Lien pour réessayer, panier conservé</td></tr>
+              <tr><td>Prête au retrait</td><td>SMS</td><td>« Votre commande vous attend », adresse et horaires</td></tr>
+              <tr><td>Expédiée / en route</td><td>SMS + e-mail</td><td>Numéro et lien de suivi, créneau estimé</td></tr>
+              <tr><td>Livrée / retirée</td><td>E-mail</td><td>Facture, conseils d'entretien</td></tr>
+              <tr><td>Panier abandonné</td><td>E-mail 1 h puis 24 h, SMS si accord</td><td>Rappel des articles, stock restant</td></tr>
+              <tr><td>Retour en stock</td><td>SMS ou e-mail</td><td>Pour chaque « Me prévenir » enregistré</td></tr>
+              <tr><td>Essayage cérémonie</td><td>SMS</td><td>Confirmation, puis rappel la veille</td></tr>
+              <tr><td>J+5 après réception</td><td>E-mail</td><td>Demande d'avis vérifié</td></tr>
+              <tr><td>Client inactif 90 jours / anniversaire</td><td>E-mail</td><td>Nouveautés, code fidélité</td></tr>
+            </tbody>
+          </table></div>
+          <h3>Côté boutique</h3>
+          <div class="table-wrap"><table class="t">
+            <thead><tr><th>Événement</th><th>Qui est prévenu</th><th>Canal</th></tr></thead>
+            <tbody>
+              <tr><td>Nouvelle commande</td><td>Toute l'équipe</td><td>Notification sur téléphone + son en caisse</td></tr>
+              <tr><td>Retrait à préparer</td><td>Vendeuse de service</td><td>Bon de préparation imprimé</td></tr>
+              <tr><td>Rupture d'un best-seller</td><td>Gérante</td><td>SMS / WhatsApp immédiat</td></tr>
+              <tr><td>Stock sous le point de commande</td><td>Gérante</td><td>E-mail récapitulatif quotidien</td></tr>
+              <tr><td>Réassort conseillé</td><td>Gérante</td><td>E-mail hebdomadaire (lundi matin)</td></tr>
+              <tr><td>Commande suspecte (fraude)</td><td>Gérante</td><td>Notification, commande en attente</td></tr>
+              <tr><td>Avis négatif publié</td><td>Gérante</td><td>E-mail immédiat pour répondre vite</td></tr>
+              <tr><td>Nouveau rendez-vous d'essayage</td><td>Équipe</td><td>Agenda partagé + notification</td></tr>
+              <tr><td>Bilan de la semaine</td><td>Gérante</td><td>E-mail : CA, commandes, top ventes, ruptures</td></tr>
+            </tbody>
+          </table></div>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Modèles d'e-mails aux couleurs d'Album</b><span>Confirmation, expédition, retrait, facture : textes relus et personnalisés.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Envoi de SMS transactionnels</b><span>Via un outil d'e-mailing/SMS (ex. Klaviyo, Brevo) ou une application SMS dédiée. Vérifier le coût par SMS vers les mobiles guyanais (+594 694).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>WhatsApp Business</b><span>Bouton de contact sur le site ; messages automatiques (commande prête, rappel d'essayage) via l'API WhatsApp d'un prestataire.</span></div><span class="tag t-reco">Recommandé</span></li>
+          </ul>
+        </section>
+
+        <!-- 7 -->
+        <section id="automatisations">
+          <span class="num">Étape 7</span>
+          <h2>Les automatisations qui font tourner la boutique</h2>
+          <p>Ce sont des scénarios « quand… alors… » configurés une fois. Ils s'appuient sur l'outil d'automatisation de la plateforme (Shopify Flow) et sur l'outil d'e-mail/SMS.</p>
+          <div class="flows">
+            <div class="flow"><span class="when">Quand une commande est payée</span><ol><li>Stock décrémenté (site + caisse)</li><li>E-mail + SMS de confirmation au client</li><li>Notification et bon de préparation à l'équipe</li><li>Facture générée, écriture envoyée en compta</li></ol></div>
+            <div class="flow"><span class="when">Quand l'équipe marque « prête » ou « expédiée »</span><ol><li>SMS au client (retrait ou suivi)</li><li>Étiquette transporteur générée</li><li>Relance automatique si non retirée sous 5 jours</li></ol></div>
+            <div class="flow"><span class="when">Quand une variante passe sous son point de commande</span><ol><li>Ajout à la liste de réassort de la semaine</li><li>Si best-seller à zéro : SMS immédiat à la gérante</li><li>Brouillon de bon de commande fournisseur</li></ol></div>
+            <div class="flow"><span class="when">Quand du stock est réceptionné</span><ol><li>Quantités mises à jour au scan</li><li>Alertes « Me prévenir » envoyées aux clients en attente</li><li>Article remis en avant dans « Nouveautés »</li></ol></div>
+            <div class="flow"><span class="when">Quand un panier est abandonné</span><ol><li>E-mail après 1 h avec les articles</li><li>Second rappel à 24 h (+ SMS si consentement)</li><li>Arrêt dès que la commande est passée</li></ol></div>
+            <div class="flow"><span class="when">Chaque lundi à 8 h</span><ol><li>Bilan de la semaine (CA, commandes, panier moyen)</li><li>Réassort conseillé et stock dormant</li><li>Avis clients reçus et à traiter</li></ol></div>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section id="experience">
+          <span class="num">Étape 8</span>
+          <h2>Expérience client : 360°, coloris, essayage</h2>
+          <p>Dans la maquette, les mannequins 3D sont générés par le code pour montrer l'effet. Pour vos vrais articles, deux options, qui s'ajoutent produit par produit :</p>
+          <div class="reco">
+            <div class="best"><span class="tag t-must">Le plus réaliste</span><h4 style="margin-top:12px">Photo 360° sur plateau tournant</h4><ul><li>Le costume sur votre mannequin, sur un plateau motorisé, 24 à 36 photos par coloris</li><li>Matériel : plateau tournant, boîte à lumière ou 2 éclairages, smartphone récent</li><li>Rendu photo exact du tissu, affiché dans le même lecteur que la maquette</li><li>Environ 15 minutes par coloris une fois le poste installé</li></ul></div>
+            <div><span class="tag t-later">Pour aller plus loin</span><h4 style="margin-top:12px">Modèle 3D (.glb) + réalité augmentée</h4><ul><li>Vêtement modélisé (CLO3D, Marvelous Designer) ou scanné</li><li>Changement de couleur instantané, zoom illimité</li><li>« Voir chez moi » en réalité augmentée sur smartphone</li><li>Plus coûteux : à réserver aux pièces phares de cérémonie</li></ul></div>
+          </div>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Photos packshot par coloris</b><span>Fond uni, même lumière, 3 à 5 vues par article : c'est ce qui permet le changement de couleur façon Nike.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Guide des tailles par univers</b><span>Homme, femme, enfant, pointures : mesures réelles de vos marques.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Prise de rendez-vous d'essayage cérémonie</b><span>Créneaux réels synchronisés avec l'agenda de la boutique, confirmation et rappel SMS.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Avis clients vérifiés</b><span>Collectés automatiquement à J+5, affichés sur les fiches et sur Google (ex. Judge.me).</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Compte client et programme de fidélité</b><span>Points cumulés en ligne et en caisse, historique des achats, adresses enregistrées.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Version anglaise</b><span>Pour la clientèle internationale du Centre spatial et les visiteurs.</span></div><span class="tag t-later">Plus tard</span></li>
+          </ul>
+        </section>
+
+        <!-- 9 -->
+        <section id="marketing">
+          <span class="num">Étape 9</span>
+          <h2>Visibilité & marketing</h2>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Fiche Google Business Profile</b><span>Gratuite, c'est elle qui vous place sur Google Maps (« boutique vêtements Kourou »). Nom, adresse et téléphone identiques au site, au caractère près.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Référencement de base (déjà préparé dans la maquette)</b><span>Titres et descriptions par page, données structurées « magasin de vêtements » et « produit », FAQ, plan du site généré par la plateforme, soumission dans Google Search Console.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Mesure d'audience avec consentement</b><span>Google Analytics 4 (ou Plausible, sans bandeau) chargé uniquement après acceptation des cookies ; suivi des ventes comme conversions.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Catalogue synchronisé sur Instagram, Facebook et Google Shopping</b><span>Vos produits identifiables dans les publications, avec prix et stock à jour automatiquement.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Newsletter et SMS marketing</b><span>Code de bienvenue −10 % (proposé dans la maquette), arrivages, ventes privées. Consentement séparé pour le SMS.</span></div><span class="tag t-reco">Recommandé</span></li>
+          </ul>
+        </section>
+
+        <!-- 10 -->
+        <section id="legal">
+          <span class="num">Étape 10</span>
+          <h2>Juridique & fiscal (obligatoire pour vendre en ligne)</h2>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Mentions légales</b><span>Raison sociale, SIRET, adresse, directeur de publication, hébergeur.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Conditions générales de vente</b><span>Prix, livraison, droit de rétractation de 14 jours, garanties légales, exceptions (articles retouchés à la demande), médiateur de la consommation (désignation obligatoire).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Politique de confidentialité et bandeau cookies (RGPD)</b><span>Le bandeau de la maquette (accepter / refuser) est à relier aux outils de mesure.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Fiches conformes par type de produit</b><span>Jouets : âge, avertissements, marquage CE. Parfums : liste des ingrédients (INCI) et allergènes.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Paramétrage fiscal validé par l'expert-comptable</b><span>Prix nets en Guyane (TVA non applicable, art. 294 du CGI), mentions sur factures, règles pour les envois hors Guyane, obligations de caisse applicables.</span></div><span class="tag t-must">Lancement</span></li>
+          </ul>
+        </section>
+
+        <!-- 11 -->
+        <section id="pilotage">
+          <span class="num">Étape 11</span>
+          <h2>Pilotage & comptabilité</h2>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Application mobile du back-office</b><span>Ventes du jour, commandes à préparer, stock d'un article : depuis le téléphone, en boutique ou ailleurs.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Accès employés avec droits limités</b><span>Les vendeuses préparent et encaissent ; seule la gérante voit marges, réglages et virements.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Export comptable automatique</b><span>Ventes, encaissements et commissions envoyés à votre expert-comptable ou à un logiciel (ex. Pennylane) sans ressaisie.</span></div><span class="tag t-reco">Recommandé</span></li>
+            <li><input type="checkbox"><div><b>Sécurité des comptes</b><span>Double authentification sur la plateforme, le PSP et la boîte e-mail ; un accès propriétaire et un accès secours.</span></div><span class="tag t-must">Lancement</span></li>
+          </ul>
+        </section>
+
+        <!-- 12 -->
+        <section id="budget">
+          <span class="num">Étape 12</span>
+          <h2>Budget mensuel indicatif</h2>
+          <p>Ordres de grandeur à confirmer au moment de l'ouverture des comptes (les tarifs des éditeurs évoluent). Hors création du site et hors frais de matériel de caisse.</p>
+          <div class="table-wrap"><table class="t budget">
+            <thead><tr><th>Poste</th><th>Exemple</th><th>Par mois</th></tr></thead>
+            <tbody>
+              <tr><td>Plateforme e-commerce</td><td>Shopify, forfait de base</td><td>≈ 30 – 40 €</td></tr>
+              <tr><td>Caisse connectée avancée (option)</td><td>Shopify POS Pro, par boutique</td><td>≈ 0 – 90 €</td></tr>
+              <tr><td>Paiement</td><td>Commission par transaction</td><td>≈ 1,5 – 3 % des ventes</td></tr>
+              <tr><td>E-mail & SMS</td><td>Klaviyo, Brevo… (selon volume de SMS)</td><td>≈ 20 – 60 €</td></tr>
+              <tr><td>Réassort & prévisions</td><td>Application de prévision de stock</td><td>≈ 0 – 100 €</td></tr>
+              <tr><td>Avis, fidélité, rendez-vous</td><td>Applications complémentaires</td><td>≈ 15 – 50 €</td></tr>
+              <tr><td>Nom de domaine & e-mails pro</td><td>Registrar + messagerie</td><td>≈ 5 – 15 €</td></tr>
+              <tr class="total"><td>Total hors commissions</td><td>Démarrage → version complète</td><td>≈ 70 – 355 €</td></tr>
+            </tbody>
+          </table></div>
+          <div class="callout"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg><div><b>Conseil :</b> démarrer avec le socle (plateforme, paiement, retrait, SMS de base, alertes de stock), puis ajouter les applications payantes quand les ventes en ligne les justifient.</div></div>
+        </section>
+
+        <!-- 13 -->
+        <section id="besoins">
+          <span class="num">Étape 13</span>
+          <h2>Ce que nous devons recevoir de vous</h2>
+          <ul class="checklist">
+            <li><input type="checkbox"><div><b>Logo et éléments de marque</b><span>Fichier vectoriel si possible ; la maquette utilise un logotype provisoire.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Informations de la boutique</b><span>Adresse exacte, horaires, téléphone, WhatsApp, réseaux sociaux, SIRET (champs « à compléter » dans la maquette).</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Export ou tableau du catalogue</b><span>Depuis votre caisse actuelle si elle le permet, sinon modèle de tableau fourni.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Photos des articles</b><span>Séance packshot en boutique à organiser ; 360° pour les pièces de cérémonie.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Politique commerciale</b><span>Tarifs de livraison, seuil de gratuité, délai d'échange, retouches, paiement en plusieurs fois.</span></div><span class="tag t-must">Lancement</span></li>
+            <li><input type="checkbox"><div><b>Liste des fournisseurs et délais</b><span>Pour paramétrer les points de commande et les alertes de réassort.</span></div><span class="tag t-reco">Recommandé</span></li>
+          </ul>
+        </section>
+
+        <!-- 14 -->
+        <section id="planning">
+          <span class="num">Étape 14</span>
+          <h2>Planning de mise en ligne (indicatif)</h2>
+          <div class="phases">
+            <div class="phase"><span class="when">Semaines 1–2</span><h4>Fondations</h4><ul><li>Comptes plateforme et paiement</li><li>Import catalogue et stock</li><li>Caisse connectée</li></ul></div>
+            <div class="phase"><span class="when">Semaines 3–5</span><h4>Construction</h4><ul><li>Thème à partir de la maquette</li><li>Photos et fiches produits</li><li>Livraison, retrait, notifications</li></ul></div>
+            <div class="phase"><span class="when">Semaine 6</span><h4>Tests & lancement</h4><ul><li>Commandes réelles de test</li><li>Pages légales, SEO, fiche Google</li><li>Ouverture en douceur</li></ul></div>
+            <div class="phase"><span class="when">Ensuite</span><h4>Enrichissement</h4><ul><li>360° des pièces de cérémonie</li><li>Avis, fidélité, réassort prédictif</li><li>Campagnes et catalogue social</li></ul></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top:0"><div class="wrap footer-bottom" style="border-top:0;margin-top:0;padding-top:0">
+    <span>Album Textile · feuille de route technique de la maquette</span><a href="index.html" class="link">Retour à la maquette</a>
+  </div></footer>
+
+  <script>
+    // Cases à cocher mémorisées localement
+    (function () {
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.checklist input'));
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem('at_roadmap') || '[]'); } catch (e) {}
+      function update() {
+        var n = 0;
+        boxes.forEach(function (b) { b.closest('li').classList.toggle('done', b.checked); if (b.checked) n++; });
+        document.getElementById('prog-lbl').textContent = n + ' / ' + boxes.length + ' points validés';
+        document.getElementById('prog-bar').style.width = (n / boxes.length * 100) + '%';
+      }
+      boxes.forEach(function (b, i) {
+        b.checked = saved.indexOf(i) >= 0;
+        b.addEventListener('change', function () {
+          var s = []; boxes.forEach(function (x, k) { if (x.checked) s.push(k); });
+          try { localStorage.setItem('at_roadmap', JSON.stringify(s)); } catch (e) {}
+          update();
+        });
+      });
+      update();
+      // Sommaire actif
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+      var io = new IntersectionObserver(function (ens) {
+        ens.forEach(function (en) {
+          if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('.doc section').forEach(function (s) { io.observe(s); });
+    })();
+  </script>
+</body>
+</html>
